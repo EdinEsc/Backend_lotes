@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\VideoController;
 use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\AdminImageController;
 use App\Http\Controllers\Api\AdminMessageController;
+use App\Http\Controllers\Api\GalleryImageController;
 use App\Http\Controllers\Api\SectionImageController;
 
 Route::post('/contacto', [ContactController::class, 'store']);
@@ -25,7 +26,9 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/admin/imagenes-gallery', [SectionImageController::class, 'store']);
     Route::post('/admin/imagenes-gallery/{id}', [SectionImageController::class, 'update']);
     Route::get('/admin/imagenes-gallery', [SectionImageController::class, 'index']);
-    
+    Route::post('/admin/gallery', [GalleryImageController::class, 'store']);
+    Route::post('/admin/gallery/{id}', [GalleryImageController::class, 'update']);
+
 });
 
 
@@ -33,3 +36,5 @@ Route::get('/page-image/{key}', [AdminImageController::class, 'getImage']);
 Route::get('/section-images', [SectionImageController::class, 'index']);
 
 Route::get('imagenes-gallery', [SectionImageController::class, 'index']);
+
+Route::get('/gallery', [GalleryImageController::class, 'index']);

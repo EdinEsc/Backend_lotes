@@ -13,8 +13,9 @@ class AdminImageController extends Controller
     {
         $request->validate([
             'key' => 'required|string',
-            'image' => 'required|image|mimes:jpg,png,jpeg,webp|max:2048'
+            'image' => 'required|image|mimes:jpg,png,jpeg,webp|max:20480'
         ]);
+
 
         $key = $request->key;
 
@@ -48,6 +49,7 @@ class AdminImageController extends Controller
         ]);
     }
 
+
     public function getImage($key)
     {
         $image = SiteImage::where('key', $key)->latest()->first();
@@ -56,8 +58,16 @@ class AdminImageController extends Controller
             return response()->json(['error' => 'Imagen no encontrada'], 404);
         }
 
-        return response()->json([
-            'url' => asset('storage/' . $image->path)
-        ]);
+        return response()->json(
+            ['url' => asset('storage/' . $image->path)],
+            200,
+            [
+                'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
+                'Pragma' => 'no-cache',
+                'Expires' => '0',
+            ]
+        );
     }
+
+
 }
